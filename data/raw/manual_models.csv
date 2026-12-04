@@ -1,0 +1,12 @@
+model_id,aa_slug,provider,name,context_window,input_types,open_weights,source_url,as_of
+claude-opus-5-5,claude-opus-5-5,Anthropic,Claude Opus 5.5,1000000,text|image,False,https://platform.claude.com/docs/en/models/opus-5-5/overview,2026-12-03
+claude-haiku-5-5,claude-haiku-5-5,Anthropic,Claude Haiku 5.5,1000000,text|image,False,https://platform.claude.com/docs/en/models/haiku-5-5/overview,2026-12-03
+gpt-6-2-astra,gpt-6-2-astra,OpenAI,GPT-6.2 Astra,1050000,text|image,False,https://developers.openai.com/api/docs/models/gpt-6.2-astra,2026-12-03
+gpt-6-luna,gpt-6-luna,OpenAI,GPT-6 Luna,1050000,text|image,False,https://developers.openai.com/api/docs/models/gpt-6-luna,2026-12-03
+gemini-4-neon,gemini-4-neon,Google,Gemini 4 Neon,1048576,text|image|video|audio|pdf,False,https://aistudio.google.com/docs/models/gemini-4-neon,2026-12-03
+gemini-3-8-flash,gemini-3-8-flash,Google,Gemini 3.8 Flash,1048576,text|image|video|audio|pdf,False,https://aistudio.google.com/docs/models/gemini-3.8-flash,2026-12-03
+deepseek-v4-1-flash,deepseek-v4-1-flash-1017,DeepSeek,DeepSeek V4.1 Flash (1017),1000000,text|image,True,https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017,2026-12-03
+deepseek-v4-pro,deepseek-v4-pro,DeepSeek,DeepSeek V4 Pro (0813),1000000,text,True,https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813,2026-12-03
+glm-5-3,glm-5-3,Zhipu,GLM-5.3,1000000,text,True,https://docs.z.ai/guides/llm/glm-5.3,2026-12-03
+glm-5-3-flash,glm-5-3-flash,Zhipu,GLM-5.3-Flash,1000000,text|image|video,True,https://docs.z.ai/guides/vlm/glm-5.3-flash,2026-12-03
+mistral-large-4,mistral-large-4,Mistral,Mistral Large 4,1000000,text|image,True,https://docs.mistral.ai/models/mistral-large-4-0,2026-12-03

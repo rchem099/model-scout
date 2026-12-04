@@ -1,0 +1,19 @@
+Models
+Choosing a model
+If you're not sure where to start, use GPT-6.2 Astra, our flagship model for complex reasoning and coding. Choose GPT-6.2 Sol to balance intelligence and cost, or GPT-6 Luna for cost-sensitive, high-volume workloads.
+Learn more in our model selection guide
+All latest OpenAI models support text and image input, text output, multilingual capabilities, and vision. Models are available via the Responses API and our Client SDKs.
+Flagship models
+Compare model capabilities and specifications.
+Specialized models
+Purpose-built for specific tasks.
+OpenAI Daybreak
+Advanced cyber models for defenders
+Life sciences
+Models for life sciences research
+Image
+Models for image generation and editing
+Voice and speech
+Models for realtime speech and translation
+Browse our full catalog of models
+Diverse models for a variety of tasks

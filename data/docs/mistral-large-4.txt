@@ -1,0 +1,31 @@
+- Models
+- Mistral Large 4
+Mistral Large 4
+Mistral Ecosystem Open-Weight
+GA
+Open-weight hybrid instruct-and-reasoning MoE with multimodal input; unifies instruction, reasoning, and agentic capabilities in a single model, state-of-the-art among open weights on cybersecurity, finance, and manufacturing, natively fluent in 160+ languages.
+v26.10
+info
+Speed
+Performance
+Input
+Output
+context
+Context
+1M
+pricei
+Input (/M Tokens)
+$0.7 
+Cached input (/M Tokens)
+$0.07 
+Output (/M Tokens)
+$2.1 
+Features and weights
+Structured Outputs
+Function Calling
+Document QnA
+Prefix
+Chat Completions
+Batching
+Agents & Conversations
+Built-In Tools (Connectors)

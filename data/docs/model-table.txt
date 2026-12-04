@@ -1,0 +1,11 @@
+Claude Opus 5.5 (Anthropic): input price $4.0 per 1M tokens, output price $20.0 per 1M tokens, inputs: ['text', 'image'], context window 1000000 tokens, open weights: False, intelligence index 59.0.
+Claude Haiku 5.5 (Anthropic): input price $0.1 per 1M tokens, output price $0.5 per 1M tokens, inputs: ['text', 'image'], context window 1000000 tokens, open weights: False, intelligence index 37.0.
+GPT-6.2 Astra (OpenAI): input price $8.0 per 1M tokens, output price $40.0 per 1M tokens, inputs: ['text', 'image'], context window 1050000 tokens, open weights: False, intelligence index 62.0.
+GPT-6 Luna (OpenAI): input price $0.1 per 1M tokens, output price $0.5 per 1M tokens, inputs: ['text', 'image'], context window 1050000 tokens, open weights: False, intelligence index 28.0.
+Gemini 4 Neon (Google): input price $3.0 per 1M tokens, output price $15.0 per 1M tokens, inputs: ['text', 'image', 'video', 'audio', 'pdf'], context window 1048576 tokens, open weights: False, intelligence index 62.0.
+Gemini 3.8 Flash (Google): input price $0.75 per 1M tokens, output price $3.75 per 1M tokens, inputs: ['text', 'image', 'video', 'audio', 'pdf'], context window 1048576 tokens, open weights: False, intelligence index 31.0.
+DeepSeek V4.1 Flash (1017) (DeepSeek): input price $0.3 per 1M tokens, output price $1.2 per 1M tokens, inputs: ['text', 'image'], context window 1000000 tokens, open weights: True, intelligence index 32.0.
+DeepSeek V4 Pro (0813) (DeepSeek): input price $1.32 per 1M tokens, output price $3.96 per 1M tokens, inputs: ['text'], context window 1000000 tokens, open weights: True, intelligence index 23.0.
+GLM-5.3 (Zhipu): input price $1.4 per 1M tokens, output price $4.4 per 1M tokens, inputs: ['text'], context window 1000000 tokens, open weights: True, intelligence index 32.0.
+GLM-5.3-Flash (Zhipu): input price $0.15 per 1M tokens, output price $0.5 per 1M tokens, inputs: ['text', 'image', 'video'], context window 1000000 tokens, open weights: True, intelligence index 28.0.
+Mistral Large 4 (Mistral): input price $0.7 per 1M tokens, output price $2.1 per 1M tokens, inputs: ['text', 'image'], context window 1000000 tokens, open weights: True, intelligence index 26.0.

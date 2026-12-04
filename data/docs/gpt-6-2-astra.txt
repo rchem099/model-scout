@@ -1,0 +1,17 @@
+gpt-6.2-astra
+GPT-6.2 Astra can build and revise software, use a computer, and work with documents. It accepts text and images and responds with text. In the Responses API, use the Multi-agent beta to delegate work to subagents.
+The API rejects requests that set reasoning effort to none.
+The Responses API supports discounted background completion windows in public beta.
+The cache write price is for 30 minutes of retention. A 12-hour cache write costs $20 per million tokens for short-context requests at Standard pricing.
+For requests with more than 272K input tokens, input and cache rates double and output costs 1.5 times the short-context rate for the full request.
+Batch costs 50% of Standard rates. Fast mode costs twice the Standard rate for the same context length.
+Ultrafast costs 3 times the Standard rate through February 28, 2027, and 6 times the Standard rate starting March 1, 2027 (Pacific time).
+Model IDs across cloud providers.
+| Provider | Model ID | 
+|---|---|
+| Google Cloud Private preview |  | 
+| Tier | RPM | TPM | 
+|---|---|---|
+| Build | 5,000 | 1,000,000 | 
+| Launch | 10,000 | 4,000,000 | 
+| Grow | 15,000 | 40,000,000 |

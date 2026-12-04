@@ -1,0 +1,144 @@
+Models
+DeepSeek V4.1 Flash 1017
+v4.1-flash-1017
+A third-party open weight model from DeepSeek with text and image inputs and a 1M-token context window, optimized for long-context coding and agentic workflows.
+GLM 5.3 Flash
+v5.3-flash
+A third-party multimodal model from Z.ai with a 1M-token context window, optimized for agentic workflows and visual coding.
+Voxtral Mini Transcribe 3
+v3.0
+State-of-the-art low-latency speech transcription and diarization.
+Voxtral Mini TTS 3
+v3.0
+State-of-the-art TTS with zero-shot and professional voice cloning, 35+ languages and 50+ dialects, and streaming.
+Mistral Small 4
+v26.03
+Hybrid model unifying instruct, reasoning, and coding in a single efficient model.
+Generalist models
+GLM-5.4
+GLM-5.4 is the first model built on Z.ai's Loop Transformer architecture, which adds reasoning depth without adding parameters. GLM 5.4 also takes images, so your agents can work from UI screenshots and architecture diagrams.
+Clipstral
+Open-weight embeddings for images, videos, and multilingual text in one shared space.
+GLM 5.3 Flash
+A third-party multimodal model from Z.ai with a 1M-token context window, optimized for agentic workflows and visual coding.
+DeepSeek V4.1 Flash 1017
+A third-party open weight model from DeepSeek with text and image inputs and a 1M-token context window, optimized for long-context coding and agentic workflows.
+GLM 5.3
+A third-party open weight text model from Z.ai with a 1M-token context window.
+Mistral Small 4
+Hybrid model unifying instruct, reasoning, and coding in a single efficient model.
+Mistral Large 4
+Our most capable model for agentic coding and cybersecurity.
+Ministral 3 (14B)
+A powerful model offering best-in-class text and vision capabilities.
+Ministral 3 (8B)
+A powerful and efficient model offering best-in-class text and vision capabilities.
+Ministral 3 (3B)
+A tiny and efficient model offering best-in-class text and vision capabilities.
+Mistral Next
+A prototype model, designed to be brief and concise.
+Timestral
+Mistral's time-series foundation models. State-of-the-art probabilistic forecasts, 5M–209M params, runs on CPU.
+Ministral 3
+Cascade Distillation for compact models; base, instruct and reasoning variants with image understanding.
+Mistral 7B
+A 7B transformer model, fast-deployed and easily customisable.
+Magistral Small
+Thinking model excelling in domain-specific, transparent, and multilingual reasoning.
+Magistral Medium
+Thinking model excelling in domain-specific, transparent, and multilingual reasoning.
+OCR models
+OCR 4.1
+The world’s best document extraction and understanding model.
+OCR 3
+Our OCR service powering our Document AI stack. OCR 4 is available as the newer model. OCR 3 remains available for existing integrations and production workloads.
+Audio models
+Voxtral Mini Transcribe 3
+State-of-the-art low-latency speech transcription and diarization.
+Voxtral Mini Transcribe Realtime 3
+Realtime transcription model for agentic use-cases with configurable latency and turn detection.
+Voxtral Small Transcribe 3
+Flagship transcription and diarization model with SOTA accuracy.
+Voxtral Mini TTS 3
+State-of-the-art TTS with zero-shot and professional voice cloning, 35+ languages and 50+ dialects, and streaming.
+Voxtral Small
+Our first model with audio input capabilities for instruct use cases.
+Code models
+Embedding models
+Codestral Embed
+Our state-of-the-art semantic for extracting representation of code extracts
+Mistral Embed
+A general-purpose text embedding model for retrieval and similarity search.
+Moderation and safety models
+Mistral Moderation 2
+Our latest moderation model with 128k context window and jailbreaking detection.
+Shieldstral
+Compact multimodal moderation model for text and image safety classification.
+Time series models
+Timestral 1.0 209M
+A time series foundation model for zero-shot forecasting with covariate support and probabilistic outputs.
+Timestral 1.0 123M
+A time series foundation model for zero-shot forecasting with covariate support and probabilistic outputs.
+Timestral 1.0 28M
+A time series foundation model for zero-shot forecasting with covariate support and probabilistic outputs.
+Timestral 1.0 5M
+A time series foundation model for zero-shot forecasting with covariate support and probabilistic outputs.
+Other specialist
+Mathstral 7B
+A math dedicated model for research purposes.
+Deprecated & retired models
+| Model | Version | API | Deprecation | Retirement | Alternative | 
+|---|---|---|---|---|---|
+|  | 25.08 | codestral-2508codestral-latest | Nov 30, 2026 | Dec 31, 2026 | - | 
+|  | 25.12 | mistral-large-2512 | Oct 31, 2026 | Apr 30, 2027 |  | 
+|  | 26.02 | voxtral-mini-2602voxtral-mini-latest | Oct 31, 2026 | Apr 30, 2027 |  | 
+|  | 26.02 | voxtral-mini-transcribe-realtime-2602voxtral-mini-realtime-latest | Oct 31, 2026 | Apr 30, 2027 |  | 
+|  | 26.03 | voxtral-mini-tts-2603 | Oct 31, 2026 | Apr 30, 2027 |  | 
+|  | 26.04 | mistral-medium-3-5mistral-medium-latest | Oct 31, 2026 | Apr 30, 2027 |  | 
+|  | 4.0 | mistral-ocr-4-0 | Sep 29, 2026 | Sep 30, 2026 |  | 
+|  | 1.5 | labs-leanstral-1-5 | Sep 29, 2026 | Sep 30, 2026 | - | 
+|  | 5.2 | zai-glm-5-2glm-5-2 | Sep 29, 2026 | Oct 31, 2026 |  | 
+|  | 24.07 | open-mistral-nemo-2407open-mistral-nemo | May 22, 2026 | Jul 31, 2026 |  | 
+|  | 25.05 | mistral-medium-2505 | May 22, 2026 | Aug 31, 2026 |  | 
+|  | 25.08 | mistral-medium-2508 | May 22, 2026 | Aug 31, 2026 |  | 
+|  | 25.09 | magistral-medium-2509magistral-medium-latest | May 22, 2026 | Jul 31, 2026 |  | 
+|  | 25.12 | devstral-2512devstral-latestdevstral-medium-latest | May 22, 2026 | Jul 31, 2026 |  | 
+|  | 26.03 | labs-leanstral-2603 | May 22, 2026 | Jun 30, 2026 |  | 
+|  | 25.06 | mistral-small-2506 | Apr 30, 2026 | Jul 31, 2026 |  | 
+|  | 25.09 | magistral-small-2509magistral-small-latest | Apr 30, 2026 | Jul 31, 2026 |  | 
+|  | 24.11 | mistral-moderation-2411 | Mar 31, 2026 | Jun 30, 2026 |  | 
+|  | 25.12 | labs-mistral-small-creative | Mar 31, 2026 | Apr 30, 2026 |  | 
+|  | 24.11 | pixtral-large-2411pixtral-large-latest | Feb 27, 2026 | May 31, 2026 |  | 
+|  | 24.11 | mistral-large-2411 | Feb 27, 2026 | May 31, 2026 |  | 
+|  | 25.05 | mistral-ocr-2505 | Feb 27, 2026 | May 31, 2026 |  | 
+|  | 25.07 | devstral-medium-2507 | Feb 27, 2026 | May 31, 2026 |  | 
+|  | 25.07 | devstral-small-2507 | Feb 27, 2026 | May 31, 2026 |  | 
+|  | 25.07 | - | Feb 27, 2026 | May 31, 2026 |  | 
+|  | 25.07 | voxtral-mini-2507 | Feb 27, 2026 | May 31, 2026 |  | 
+|  | 25.12 | labs-devstral-small-2512devstral-small-latest | Feb 27, 2026 | Mar 31, 2026 |  | 
+|  | 24.09 | pixtral-12b-2409 | Dec 2, 2025 | Dec 31, 2025 |  | 
+|  | 24.1 | ministral-3b-2410 | Dec 2, 2025 | Dec 31, 2025 |  | 
+|  | 24.1 | ministral-8b-2410 | Dec 2, 2025 | Dec 31, 2025 |  | 
+|  | 25.03 | mistral-ocr-2503 | Dec 2, 2025 | Dec 31, 2025 |  | 
+|  | 24.09 | mistral-small-2409 | Nov 6, 2025 | Nov 30, 2025 |  | 
+|  | 25.01 | mistral-small-2501 | Nov 6, 2025 | Nov 30, 2025 |  | 
+|  | 25.03 | mistral-small-2503 | Nov 6, 2025 | Nov 30, 2025 |  | 
+|  | 25.05 | devstral-small-2505 | Oct 31, 2025 | Nov 30, 2025 |  | 
+|  | 25.06 | magistral-medium-2506 | Oct 31, 2025 | Nov 30, 2025 |  | 
+|  | 25.06 | magistral-small-2506 | Oct 31, 2025 | Nov 30, 2025 |  | 
+|  | 25.07 | magistral-medium-2507 | Oct 31, 2025 | Nov 30, 2025 |  | 
+|  | 25.07 | magistral-small-2507 | Oct 31, 2025 | Nov 30, 2025 |  | 
+|  | 25.02 | mistral-saba-2502mistral-saba-latest | Jun 10, 2025 | Sep 30, 2025 |  | 
+|  | 0.1 | open-codestral-mamba | Jun 6, 2025 | Jun 6, 2025 |  | 
+|  | 24.05 | codestral-2405 | Dec 2, 2024 | Jun 16, 2025 |  | 
+|  | 0.1 | - | Nov 30, 2024 | Mar 30, 2025 |  | 
+|  | 0.1 | open-mixtral-8x7b | Nov 30, 2024 | Mar 30, 2025 |  | 
+|  | 23.12 | mistral-medium-2312 | Nov 30, 2024 | Jun 16, 2025 |  | 
+|  | 0.2 | - | Nov 30, 2024 | Mar 30, 2025 |  | 
+|  | 24.02 | mistral-small-2402 | Nov 30, 2024 | Jun 16, 2025 |  | 
+|  | 24.02 | mistral-large-2402 | Nov 30, 2024 | Jun 16, 2025 |  | 
+|  | 0.1-0.3 | open-mixtral-8x22b | Nov 30, 2024 | Mar 30, 2025 |  | 
+|  | 0.3 | open-mistral-7b | Nov 30, 2024 | Mar 30, 2025 |  | 
+|  | 24.07 | mistral-large-2407 | Nov 30, 2024 | Mar 30, 2025 |  | 
+|  | 0.1 | - | - | - |  | 
+|  | - | - | - | - |  |
