@@ -1,0 +1,21 @@
+question,expected_doc_id
+What is the input price of GLM-5.3-Flash?,zai-pricing
+What is the base URL of the DeepSeek API in Anthropic format?,deepseek-pricing
+How many output tokens can Claude Haiku 5.5 produce at most?,claude-haiku-5-5
+Which reasoning.effort values does gpt-6-luna support?,gpt-6-luna
+What is the context window of gemini-4-neon?,gemini-4-neon
+How much better is GLM-5.3 than GLM-5.2 on Z.ai Code Bench?,glm-5-3
+What is the model version behind deepseek-v4-pro?,deepseek-pricing
+What is the license of Mistral Large 4?,mistral-large-4
+Can Claude look at pictures and describe them?,anthropic-vision
+Can I send a long contract as a document file to Claude?,anthropic-pdf
+What happens when a conversation gets too long for the model's memory?,anthropic-context-windows
+How do I give Gemini a document to read?,google-document-processing
+Which cheap Anthropic model is meant for sorting and routing lots of requests?,claude-haiku-5-5
+How much do I pay for OpenAI tokens that were already sent before?,openai-pricing
+Which OpenAI model should I start with if I'm not sure?,openai-models
+Which models can I host myself?,model-table
+Which third-party open-weight models can I use on Mistral's platform?,mistral-models
+Which models have the highest intelligence index?,model-table
+How much does Gemini cost per million tokens?,google-pricing
+How much does Claude cost per million input tokens?,anthropic-pricing
