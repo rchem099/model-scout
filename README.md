@@ -57,3 +57,27 @@ Needs `ANTHROPIC_API_KEY` in `.env` for the API (the evaluation needs no key).
 - `data/index/` and `logs/` are not committed: the index is rebuilt with `python -m rag.index`.
 
 Notes: [docs/part2-notes.md](docs/part2-notes.md) · Evaluation: [docs/part2-retrieval.md](docs/part2-retrieval.md)
+
+## Part 3: MCP server
+
+Read-only MCP server over the Part 1 table (`mcp_server/server.py`), stdio transport.
+
+| tool | what it does |
+|---|---|
+| list_models | list and filter models |
+| compare_models | 2–5 models side by side, best on each criterion |
+| recommend_model | use case + constraints → ranked models with reasons |
+
+### Use it in Claude Code
+The server is declared in `.mcp.json`, so it is available when you run `claude` in this folder.
+Check with `claude mcp list`. Test it alone with `mcp dev mcp_server/server.py`.
+
+Tests: `python -m pytest tests -q` (on a small fake table).
+
+Notes:
+- Written for `mcp` 2.x, where `FastMCP` is called `MCPServer`.
+- Install with `pip install --only-binary=cryptography "mcp[cli]"` on an Intel Mac with Python 3.14
+  (the newest `cryptography` has no prebuilt version there).
+- Every tool is marked read-only (`read_only_hint`).
+
+Details: [docs/part3-mcp.md](docs/part3-mcp.md)
