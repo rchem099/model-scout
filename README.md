@@ -91,6 +91,44 @@ Skills live in `.claude/skills/` and load automatically when you run `claude` in
 
 Trigger tests, safety check and my checklist: [docs/part4-skills.md](docs/part4-skills.md)
 
+## Part 5: n8n workflows
+
+### Run
+
+Open 3 terminals:
+
+```bash
+n8n start                                                   # n8n on http://localhost:5678 (Node 22)
+python -m mcp_server.server --http                          # MCP server over HTTP on :8001
+uvicorn rag.api:app --port 8000                             # RAG API + /pipeline/run on :8000
+```
+
+The MCP server is the same as in Part 3, with two transports: stdio for Claude Code, Streamable HTTP for n8n. In n8n, use `127.0.0.1` instead of `localhost` (Node resolves `localhost` to IPv6, where the servers don't listen).
+
+### What does every node do
+
+**1. Workflow 1: Chat agent**
+
+- **When chat message received** is the trigger: it starts the workflow each time a message is sent in the chat.
+- **AI Agent** reads the question, chooses which tools to call, and writes the answer.
+- **Anthropic Chat Model** is the LLM behind the agent (claude-haiku-5-5).
+- **Simple Memory** keeps the last 10 messages, so the agent understands follow-up questions.
+- **Model-scout** is the MCP client: it connects to the Part 3 MCP server over HTTP to get prices, scores and recommendations.
+- **search_model_docs** is an HTTP tool: it calls the Part 2 RAG API to answer documentation questions, with sources.
+
+![Chat agent workflow](docs/images/n8n-chat-workflow.png)
+
+**2. Workflow 2: Weekly report**
+
+- **Schedule Trigger** starts the workflow every Monday at 9am.
+- **HTTP Request** calls the API to re-run the Part 1 pipeline and get the list of changes.
+- **Code in JavaScript** turns that list into an email subject and text.
+- **Send email** sends the report to my Gmail inbox over SMTP.
+
+![Weekly report workflow](docs/images/n8n-weekly-workflow.png)
+
+Test conversations and the email: [docs/part5-notes.md](docs/part5-notes.md)
+
 ## What I learned
 
 ### Part 1
@@ -132,3 +170,17 @@ Voici 1prompt ou ca a n a pas declenche le skill: Combien de tokens représente 
 8. Tester le déclenchement. Il faut des prompts qui doivent le déclencher, et au moins un qui ne doit pas comme le test qu'on a fait precedemment. Si le résultat est faux, on corrige la description.
 9. Donner un exemple de résultat attendu. Il faut montrer dans le skill à quoi doit ressembler la réponse finale, par exemple un petit tableau avec 2 ou 3 modèles, le coût estimé et une phrase de justification.
 10. Prévoir les cas où il manque des informations. Si l'utilisateur ne donne ni budget ni volume, le skill doit dire à Claude de poser la question
+
+### Part 5
+
+In this part I implemented 2 n8n workflows. The first one is an AI agent triggered by a question sent by the user. It uses the MCP server and the RAG we implemented in part 2 and part 3.
+
+I tested the first workflow with three questions:
+
+* « Quels modèles acceptent les PDF ? »
+* « Compare les deux moins chers. »
+* « Selon la documentation, comment Claude gère-t-il les images ? »
+
+The first one called the MCP, the second one called the memory and the MCP, and the third one called the RAG, so the test was successful.
+
+While working on workflow 2, I've learned to implement a workflow that's automatically triggered every Monday at 9am. This workflow makes a weekly report by launching the pipeline we made in part 1, which takes data from Artificial Analysis and updates the table, and finally sends me an email about the changes that were made.
