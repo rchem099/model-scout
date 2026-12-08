@@ -202,4 +202,8 @@ def recommend_model(
 
 
 if __name__ == "__main__":
-    mcp.run()  # stdio transport by default
+    if "--http" in sys.argv:
+        # Streamable HTTP, for n8n: http://localhost:8001/mcp
+        mcp.run(transport="streamable-http", port=8001)
+    else:
+        mcp.run()  # stdio, for Claude Code

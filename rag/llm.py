@@ -19,7 +19,7 @@ PRICE_IN = 0.1
 PRICE_OUT = 0.5
 
 
-def ask_llm(system, prompt, max_tokens=600):
+def ask_llm(system, prompt, max_tokens=2000):
     if PRICE_IN is None or PRICE_OUT is None:
         raise SystemExit("Fill in PRICE_IN and PRICE_OUT in rag/llm.py from your models.csv")
     client = Anthropic()
