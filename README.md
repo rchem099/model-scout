@@ -80,7 +80,7 @@ Notes:
   (the newest `cryptography` has no prebuilt version there).
 - Every tool is marked read-only (`read_only_hint`).
 
-Notes: [docs/part3-notes.md](docs/part3-notes.md) · Details: [docs/part3-mcp.md](docs/part3-mcp.md)
+Notes: [docs/part3-notes.md](docs/part3-notes.md)
 
 ## Part 4: Claude Code skills
 

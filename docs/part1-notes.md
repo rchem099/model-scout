@@ -6,7 +6,7 @@ We have 1M tickets and a limited budget, so we're looking for the least expensiv
 
 ## B. 200-page contracts with cited clauses
 
-Only Gemini takes PDF as input. We choose Gemini 4 Neon for the highest IQ among the selected models in the table.
+Only the Gemini and Claude models take PDF as input. We choose Gemini 4 Neon for the highest IQ among them.
 
 ## C. Bank: data must never leave its servers
 
