@@ -1,5 +1,5 @@
-Claude Opus 5.5 (Anthropic): input price $4.0 per 1M tokens, output price $20.0 per 1M tokens, inputs: ['text', 'image'], context window 1000000 tokens, open weights: False, intelligence index 59.0.
-Claude Haiku 5.5 (Anthropic): input price $0.1 per 1M tokens, output price $0.5 per 1M tokens, inputs: ['text', 'image'], context window 1000000 tokens, open weights: False, intelligence index 37.0.
+Claude Opus 5.5 (Anthropic): input price $4.0 per 1M tokens, output price $20.0 per 1M tokens, inputs: ['text', 'image', 'pdf'], context window 1000000 tokens, open weights: False, intelligence index 59.0.
+Claude Haiku 5.5 (Anthropic): input price $0.1 per 1M tokens, output price $0.5 per 1M tokens, inputs: ['text', 'image', 'pdf'], context window 1000000 tokens, open weights: False, intelligence index 37.0.
 GPT-6.2 Astra (OpenAI): input price $8.0 per 1M tokens, output price $40.0 per 1M tokens, inputs: ['text', 'image'], context window 1050000 tokens, open weights: False, intelligence index 62.0.
 GPT-6 Luna (OpenAI): input price $0.1 per 1M tokens, output price $0.5 per 1M tokens, inputs: ['text', 'image'], context window 1050000 tokens, open weights: False, intelligence index 28.0.
 Gemini 4 Neon (Google): input price $3.0 per 1M tokens, output price $15.0 per 1M tokens, inputs: ['text', 'image', 'video', 'audio', 'pdf'], context window 1048576 tokens, open weights: False, intelligence index 62.0.
