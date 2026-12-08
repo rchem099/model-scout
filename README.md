@@ -90,3 +90,45 @@ Skills live in `.claude/skills/` and load automatically when you run `claude` in
 - `mcp-builder`: from https://github.com/anthropics/skills/tree/main/skills/mcp-builder, checked before install (see docs).
 
 Trigger tests, safety check and my checklist: [docs/part4-skills.md](docs/part4-skills.md)
+
+## What I learned
+
+### Part 1
+
+In this part, I had the opportunity to study AI models I had never used, and to learn more about AI models that are common to me. I did a comparison between 11 models, among which 5 are open-weight. The comparison was based on speed, IQ and role. I built a pipeline to keep the table updated and make sure it is correct.
+
+### Part 2
+
+Dans cette partie, j'ai eu ma première expérience de construction d'un RAG. J'ai commencé par choisir les sources et je les ai mises dans le fichier `sources.csv`, ainsi que le tableau qu'on a fait dans la partie 1. `collect.py` collecte les informations avec trafilatura, puis j'ai implémenté `index.py` et `retrieve.py` (l'hybride est le choix par défaut). Pour la réponse, `api.py` et `llm.py` donnent les 5 meilleurs chunks à Haiku avec la consigne « réponds uniquement à partir de ces passages ».
+
+En faisant `eval.py`, j'ai abordé une nouvelle notion, le hit@3 : c'est le pourcentage de questions pour lesquelles la bonne source se trouve parmi les 3 premiers résultats.
+
+J'ai aussi appris différents types de recherche, testés sur 20 questions. L'hybride trouve la bonne source dans 70 % des cas, contre 55 % pour le dense seul, donc c'est celle qu'on utilise par défaut.
+
+### Part 3
+
+En faisant la partie 3, j'ai appris à intégrer et configurer un serveur MCP. Ici, j'ai donné à Claude 3 outils : un qui liste les modèles et les filtre, un qui les compare et dit lequel gagne sur chaque critère, et un autre qui recommande des modèles en fonction du besoin.
+
+J ai utilise la methode stdio car il n y a pas d authentification a gerer et les donnees restent sur mon mac + je suis le seul utilisateur, pour passer l'utilisation à d'autres personnes je pourrais configurer le switch vers Streamable http
+
+J'ai appris comment tester un serveur MCP. Ici, j'ai implémenté `test_mcp_tools.py` pour 5 tests automatiques. J'ai aussi testé en faisant une conversation directement dans Claude Code, en posant la question « Compare les deux modèles Anthropic du tableau. »
+
+### Part 4
+
+Dans cette partie, j'ai pratiqué l'importation des skills, j ai importé un mcp-builder depuis la librairie des skills de claude afin d'ameliorer ce que j ai realise dans la partie 3 (C'est un guide pour construire de bons serveurs MCP, en Python ou en TypeScript. Quand tu demandes à Claude Code de créer ou d'améliorer un serveur MCP, il charge ce skill).
+Ensuite j'ai cree le skill Model-advisor qui utilise notre serveur MCP afin de guider le choix du model.
+Voici 2 prompts qui l'ont declenché: Les questions des scenarios A et B qu'on traité dans la partie 1
+Voici 1prompt ou ca a n a pas declenche le skill: Combien de tokens représente à peu près une page de texte en anglais ?
+
+10 points que je trouve important en creeant un skill:
+
+1. Une description précise. CElle doit dire quand l'utiliser, avec les mots que l'utilisateur emploierait .
+2. Dire aussi quand NE PAS l'utiliser. 
+3. Un seul objectif par skill. 
+4. Des étapes claires et ordonnées. Par exemple dans le cas de notre projet appeler `recommend_model`, comparer avec `compare_models`, puis justifier le choix. 
+5. Nommer exactement les outils à appeler. 
+6. Un SKILL.md court. 
+7. Ne pas inventer de données. Le skill doit dire à Claude de s'appuyer sur les chiffres du serveur MCP et de citer la source, pas sur sa mémoire.
+8. Tester le déclenchement. Il faut des prompts qui doivent le déclencher, et au moins un qui ne doit pas comme le test qu'on a fait precedemment. Si le résultat est faux, on corrige la description.
+9. Donner un exemple de résultat attendu. Il faut montrer dans le skill à quoi doit ressembler la réponse finale, par exemple un petit tableau avec 2 ou 3 modèles, le coût estimé et une phrase de justification.
+10. Prévoir les cas où il manque des informations. Si l'utilisateur ne donne ni budget ni volume, le skill doit dire à Claude de poser la question
