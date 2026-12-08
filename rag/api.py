@@ -4,6 +4,7 @@ import csv
 from pathlib import Path
 from typing import Literal
 
+from pipeline.report import run_and_diff
 from fastapi import FastAPI
 from pydantic import BaseModel
 
@@ -36,3 +37,7 @@ def ask(q: Question):
     answer = ask_llm(SYSTEM, f"Context:\n{context}\n\nQuestion: {q.question}")
     sources = [{"n": i + 1, "doc_id": c["doc_id"], "url": URLS.get(c["doc_id"])} for i, c in enumerate(chunks)]
     return {"answer": answer, "sources": sources}
+@app.post("/pipeline/run")
+def run_pipeline():
+    """Re-runs the Part 1 pipeline and returns what changed (for the n8n weekly report)."""
+    return run_and_diff()
