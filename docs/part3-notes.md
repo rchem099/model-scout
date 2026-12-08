@@ -1,9 +1,5 @@
 # Part 3: notes
 
-## Transport
-
-J'ai utilisé stdio, car c'est local, avec un seul utilisateur, sans réseau ni authentification, et gratuit.
-
 ## What I learned
 
 En faisant la partie 3, j'ai appris à intégrer et configurer un serveur MCP. Ici, j'ai donné à Claude 3 outils : un qui liste les modèles et les filtre, un qui les compare et dit lequel gagne sur chaque critère, et un autre qui recommande des modèles en fonction du besoin.
