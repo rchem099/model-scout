@@ -20,7 +20,7 @@ The first one called the MCP, the second one called the memory and the MCP, and 
 
 ![Question 3: how Claude handles images (RAG)](images/n8n-chat-q3-rag.png)
 
-While working on part 2, I've learned to implement a workflow that's automatically triggered every Monday at 9am. This workflow makes a weekly report by launching the pipeline we made in part 1, which takes data from Artificial Analysis and updates the table, and finally sends me an email about the changes that were made.
+While working on workflow 2, I've learned to implement a workflow that's automatically triggered every Monday at 9am. This workflow makes a weekly report by launching the pipeline we made in part 1, which takes data from Artificial Analysis and updates the table, and finally sends me an email about the changes that were made.
 
 ![Weekly report workflow](images/n8n-weekly-workflow.png)
 
