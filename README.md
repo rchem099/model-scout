@@ -81,3 +81,12 @@ Notes:
 - Every tool is marked read-only (`read_only_hint`).
 
 Notes: [docs/part3-notes.md](docs/part3-notes.md) · Details: [docs/part3-mcp.md](docs/part3-mcp.md)
+
+## Part 4: Claude Code skills
+
+Skills live in `.claude/skills/` and load automatically when you run `claude` in this folder.
+
+- `model-advisor` (mine): guides Claude through choosing a model, using the Part 3 MCP tools.
+- `mcp-builder`: from https://github.com/anthropics/skills/tree/main/skills/mcp-builder, checked before install (see docs).
+
+Trigger tests, safety check and my checklist: [docs/part4-skills.md](docs/part4-skills.md)
