@@ -58,6 +58,11 @@ def main():
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     table = pd.DataFrame([r.model_dump(mode="json") for r in rows])
+    # Scenario A: 1M tickets/month, ~500 input + 200 output tokens each.
+    # Prices are per 1M tokens, so 1M tickets x 500 tokens = 500 x the input price.
+    table["monthly_cost_scenario_a_usd"] = (
+        500 * table["price_input_per_1m"] + 200 * table["price_output_per_1m"]
+    ).round(2)
     table.to_parquet(OUT_DIR / "models.parquet", index=False)
     table.to_csv(OUT_DIR / "models.csv", index=False)
     print(f"✅ {len(table)} models, {table['provider'].nunique()} providers -> data/processed/models.parquet")
