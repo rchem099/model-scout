@@ -106,10 +106,12 @@ def compare_models(model_ids: list[str]) -> dict:
 UseCase = Literal["high_volume_cheap", "complex_reasoning", "low_latency_chat"]
 
 # How much each criterion counts for each use case (each row adds up to 1).
+# speed = output tokens per second (how fast it writes once started)
+# latency = time to first token (how long the user waits before anything appears)
 WEIGHTS = {
-    "high_volume_cheap": {"intelligence": 0.2, "price": 0.6, "speed": 0.2},
-    "complex_reasoning": {"intelligence": 0.7, "price": 0.15, "speed": 0.15},
-    "low_latency_chat": {"intelligence": 0.3, "price": 0.2, "speed": 0.5},
+    "high_volume_cheap": {"intelligence": 0.2, "price": 0.6, "speed": 0.15, "latency": 0.05},
+    "complex_reasoning": {"intelligence": 0.7, "price": 0.15, "speed": 0.1, "latency": 0.05},
+    "low_latency_chat": {"intelligence": 0.2, "price": 0.1, "speed": 0.2, "latency": 0.5},
 }
 
 
@@ -170,7 +172,8 @@ def recommend_model(
     df = df.assign(
         score=w["intelligence"] * scale(df["intelligence_index"])
         + w["price"] * scale(blended, higher_is_better=False)
-        + w["speed"] * scale(df["output_tokens_per_second"]),
+        + w["speed"] * scale(df["output_tokens_per_second"])
+        + w["latency"] * scale(df["time_to_first_token_s"], higher_is_better=False),
         blended_price=blended,
     ).sort_values("score", ascending=False)
 
