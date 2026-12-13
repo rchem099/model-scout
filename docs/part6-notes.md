@@ -1,0 +1,9 @@
+# Part 6: corrections after Youssef's review
+
+In this part, I'll explain the work and corrections I've made after Youssef's review.
+
+I've switched to low reasoning for each model (GLM-5.3-Flash excepted, which only has one variant but doesn't affect the comparison). I've also added a monthly cost column for 1M tickets in the table, so after updating the table, we'll select Haiku for scenario A: GPT-6 Luna costs the same, but Haiku is more intelligent and has a higher output speed.
+
+For scenario B, as discussed, we can extract text from a PDF. 200 pages is around 120k tokens in input and around 2,000 tokens in output. After calculating the cost with each model, I also used the Legal Index on Artificial Analysis to measure the quality and performance on legal tasks. Gemini 4 Neon would be the best option for this scenario.
+
+For scenario C, with the updated low-reasoning table, we'll switch to GLM-5.3-Flash because it's more intelligent. GLM-5.3-Flash has 320B total parameters but only 18B active per token, which makes it cheap to run. In FP8 its weights take approximately 320 GB of GPU memory, so it would need around 4×H200 (141 GB each) or 8×H100 (80 GB each) GPUs.
