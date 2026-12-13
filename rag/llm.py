@@ -33,16 +33,21 @@ def ask_llm(system, prompt, max_tokens=2000):
     latency = time.perf_counter() - start
     usage = response.usage
     cost = (usage.input_tokens * PRICE_IN + usage.output_tokens * PRICE_OUT) / 1_000_000
+    log_call(MODEL, usage.input_tokens, usage.output_tokens, cost, latency, source="rag-api")
+    # Haiku 5.5 may send a "thinking" block first: keep only the text blocks
+    return "".join(block.text for block in response.content if block.type == "text")
 
+
+def log_call(model, input_tokens, output_tokens, cost, latency, source):
+    """Append one LLM call to logs/llm_calls.jsonl. `source` says who made it (rag-api, n8n...)."""
     LOG.parent.mkdir(exist_ok=True)
     with open(LOG, "a") as f:
         f.write(json.dumps({
             "time": datetime.now(timezone.utc).isoformat(),
-            "model": MODEL,
-            "input_tokens": usage.input_tokens,
-            "output_tokens": usage.output_tokens,
-            "cost_usd": round(cost, 6),
+            "source": source,
+            "model": model,
+            "input_tokens": input_tokens,
+            "output_tokens": output_tokens,
+            "cost_usd": None if cost is None else round(cost, 6),
             "latency_s": round(latency, 3),
         }) + "\n")
-    # Haiku 5.5 may send a "thinking" block first: keep only the text blocks
-    return "".join(block.text for block in response.content if block.type == "text")

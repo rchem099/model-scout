@@ -9,6 +9,7 @@ from typing import Literal
 
 import pandas as pd
 from mcp.server.mcpserver import MCPServer
+from mcp.server.transport_security import TransportSecuritySettings
 from mcp.types import ToolAnnotations
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -206,7 +207,16 @@ def recommend_model(
 
 if __name__ == "__main__":
     if "--http" in sys.argv:
-        # Streamable HTTP, for n8n: http://localhost:8001/mcp
-        mcp.run(transport="streamable-http", port=8001)
+        # Streamable HTTP, for n8n: http://127.0.0.1:8001/mcp
+        # In Docker, MCP_HOST=0.0.0.0 so the n8n container can reach it as http://mcp:8001/mcp.
+        host = os.environ.get("MCP_HOST", "127.0.0.1")
+        security = None
+        if host != "127.0.0.1":
+            # Only accept requests addressed to these host names (protection against DNS rebinding).
+            security = TransportSecuritySettings(
+                allowed_hosts=["mcp:*", "127.0.0.1:*", "localhost:*"],
+                allowed_origins=["http://mcp:*", "http://127.0.0.1:*", "http://localhost:*"],
+            )
+        mcp.run(transport="streamable-http", host=host, port=8001, transport_security=security)
     else:
         mcp.run()  # stdio, for Claude Code

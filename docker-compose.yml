@@ -1,0 +1,33 @@
+# Starts everything with one command:  docker compose up
+#   n8n          http://localhost:5678
+#   RAG API      http://localhost:8000/docs
+#   MCP server   http://localhost:8001/mcp
+# Inside n8n, reach the others by service name: http://api:8000 and http://mcp:8001/mcp
+services:
+  api:
+    build: .
+    env_file: .env
+    ports: ["8000:8000"]
+    volumes:
+      - ./data:/app/data   # the pipeline writes the table here, so it stays on your disk
+      - ./logs:/app/logs   # LLM call logs
+    # Build the RAG index on first start (it is not in git), then serve.
+    command: >
+      sh -c "test -d data/index || (python -m rag.table_doc && python -m rag.index);
+             uvicorn rag.api:app --host 0.0.0.0 --port 8000"
+
+  mcp:
+    build: .
+    environment:
+      MCP_HOST: 0.0.0.0    # listen outside the container so n8n can connect
+    ports: ["8001:8001"]
+    volumes:
+      - ./data:/app/data
+    command: python mcp_server/server.py --http
+
+  n8n:
+    image: n8nio/n8n
+    ports: ["5678:5678"]
+    volumes:
+      - ${HOME}/.n8n:/home/node/.n8n   # reuse the workflows and credentials you already made
+    depends_on: [api, mcp]

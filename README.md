@@ -95,7 +95,20 @@ Trigger tests, safety check and my checklist: [docs/part4-skills.md](docs/part4-
 
 ### Run
 
-Open 3 terminals:
+With Docker (Mac, Linux or Windows), one command starts n8n, the RAG API and the MCP server:
+
+```bash
+cp .env.example .env      # fill in AA_API_KEY, ANTHROPIC_API_KEY and PIPELINE_TOKEN
+docker compose up
+```
+
+| service | from your browser | from inside n8n |
+|---|---|---|
+| n8n | http://localhost:5678 | |
+| RAG API + `/pipeline/run` | http://localhost:8000/docs | `http://api:8000` |
+| MCP server | http://localhost:8001/mcp | `http://mcp:8001/mcp` |
+
+Without Docker, open 3 terminals instead:
 
 ```bash
 n8n start                                                   # n8n on http://localhost:5678 (Node 22)
@@ -103,7 +116,11 @@ python -m mcp_server.server --http                          # MCP server over HT
 uvicorn rag.api:app --port 8000                             # RAG API + /pipeline/run on :8000
 ```
 
-The MCP server is the same as in Part 3, with two transports: stdio for Claude Code, Streamable HTTP for n8n. In n8n, use `127.0.0.1` instead of `localhost` (Node resolves `localhost` to IPv6, where the servers don't listen).
+The MCP server is the same as in Part 3, with two transports: stdio for Claude Code, Streamable HTTP for n8n. Without Docker, use `127.0.0.1` instead of `localhost` in n8n (Node resolves `localhost` to IPv6, where the servers don't listen).
+
+**n8n settings:**
+- The weekly report's HTTP Request node must send the header `X-Token` with the `PIPELINE_TOKEN` from `.env`, or `/pipeline/run` answers 401.
+- So that n8n's Claude calls are logged like ours, set the Anthropic credential's base URL to the RAG API (`http://api:8000` with Docker, `http://127.0.0.1:8000` without). The API relays each call to Anthropic and writes its model, tokens, cost and latency to `logs/llm_calls.jsonl`, with `"source": "n8n"`.
 
 ### What does every node do
 

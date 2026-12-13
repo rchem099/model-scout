@@ -17,3 +17,9 @@ I opened both scripts of the mcp-builder skill. `connections.py` only opens a co
 For the "should not trigger" test, I redid it in a new Claude Code conversation. I asked "What is a context window?", and Claude answered with its own knowledge without loading the `model-advisor` skill. This shows the skill's description is specific enough.
 
 ![Should-not-trigger test: "What is a context window?" answered without the model-advisor skill](images/part6-should-not-trigger.webp)
+
+I also fixed the API. In the RAG API, `k` is now limited to between 1 and 10, so a request can't ask for hundreds of chunks. `/pipeline/run` now needs a secret token in the `X-Token` header, read from `.env`, because it calls the Artificial Analysis API, which has a daily quota. I added `ANTHROPIC_API_KEY` and this new `PIPELINE_TOKEN` to `.env.example`.
+
+To start everything with one command on any OS, I added a `docker-compose.yml` that runs n8n, the RAG API and the MCP server together with `docker compose up`. Inside Docker, n8n reaches the other services by name, and the weekly report sends the token in its HTTP Request node.
+
+Finally, n8n's Claude calls weren't logged, because n8n called Anthropic directly. They now go through a relay endpoint in my API, which forwards each call to Anthropic and logs its model, tokens, cost and latency in `logs/llm_calls.jsonl`, like the RAG calls. I tested it from the n8n chat, and the calls appear in the log with `"source": "n8n"`. New tests also check the `k` limits, the token and the relay.
