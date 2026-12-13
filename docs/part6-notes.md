@@ -15,3 +15,5 @@ Dense retrieval (55%) scores below hybrid (70%), but this should be put in conte
 I opened both scripts of the mcp-builder skill. `connections.py` only opens a connection to an MCP server, either by launching the command I give it or by connecting to a URL I give it; it reads and writes no files. `evaluation.py` reads an XML file of test questions, calls the Anthropic API (so it needs my API key and costs money), and lets Claude call the MCP server's tools in a loop without asking for confirmation. That is safe here because my server is read-only, but it would be risky with a server that can write or delete data.
 
 For the "should not trigger" test, I redid it in a new Claude Code conversation. I asked "What is a context window?", and Claude answered with its own knowledge without loading the `model-advisor` skill. This shows the skill's description is specific enough.
+
+![Should-not-trigger test: "What is a context window?" answered without the model-advisor skill](images/part6-should-not-trigger.webp)
