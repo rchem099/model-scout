@@ -2,7 +2,7 @@
 
 ## What I learned
 
-Dans cette partie, j'ai pratiqué l'importation des skills, j ai importé un mcp-builder depuis la librairie des skills de claude afin d'ameliorer ce que j ai realise dans la partie 3 (C'est un guide pour construire de bons serveurs MCP, en Python ou en TypeScript. Quand tu demandes à Claude Code de créer ou d'améliorer un serveur MCP, il charge ce skill). j ai su que la source est sur car il s'agit d un librairie officielle d'anthropic
+Dans cette partie, j'ai pratiqué l'importation des skills, j ai importé un mcp-builder depuis la librairie des skills de claude afin d'ameliorer ce que j ai realise dans la partie 3 (C'est un guide pour construire de bons serveurs MCP, en Python ou en TypeScript. Quand tu demandes à Claude Code de créer ou d'améliorer un serveur MCP, il charge ce skill).
 Ensuite j'ai cree le skill Model-advisor qui utilise notre serveur MCP afin de guider le choix du model.
 Voici 2 prompts qui l'ont declenché: Les questions des scenarios A et B qu'on traité dans la partie 1
 Voici 1prompt ou ca a n a pas declenche le skill: Combien de tokens représente à peu près une page de texte en anglais ?

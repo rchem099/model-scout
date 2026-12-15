@@ -90,9 +90,9 @@ More notes: [docs/part3-notes.md](docs/part3-notes.md)
 The skills live in `.claude/skills/` and load automatically when you run `claude` in this folder.
 
 - `model-advisor` (my own) guides Claude through choosing a model with the Part 3 MCP tools.
-- `mcp-builder` comes from https://github.com/anthropics/skills/tree/main/skills/mcp-builder. I checked it before installing it (see the docs).
+- `mcp-builder` comes from https://github.com/anthropics/skills/tree/main/skills/mcp-builder.
 
-The trigger tests, the safety check and my checklist are in [docs/part4-skills.md](docs/part4-skills.md).
+The trigger tests and my checklist are in [docs/part4-skills.md](docs/part4-skills.md).
 
 ## Part 5: n8n workflows
 
