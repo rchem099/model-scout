@@ -1,8 +1,11 @@
 # Model Scout
 
-An assistant that helps a team choose the right LLM. Elifiatek internship project.
+> [!CAUTION]
+> To try the project, copy `.env.example` to `.env` and add your own API keys.
 
-Data: [Artificial Analysis](https://artificialanalysis.ai/) + official provider docs.
+An assistant that helps a team choose the right LLM, built as my internship project at Elifiatek.
+
+The data comes from [Artificial Analysis](https://artificialanalysis.ai/) and each provider's official documentation.
 
 ## Part 1: model table
 
@@ -11,15 +14,15 @@ Data: [Artificial Analysis](https://artificialanalysis.ai/) + official provider 
     ./run_pipeline.sh
 
 ### How it works
-1. `pipeline/fetch.py` downloads the AA data → `data/raw/aa_<date>.json` (never edited)
-2. `data/raw/manual_models.csv`: what the API doesn't give (context, input types, open-weight), with source + date
-3. `pipeline/build.py` joins and checks (`pipeline/schema.py`), then writes `data/processed/models.parquet`
+- `pipeline/fetch.py` downloads the Artificial Analysis data to `data/raw/aa_<date>.json`. That file is never edited.
+- `data/raw/manual_models.csv` holds what the API doesn't provide (context window, input types, open weights), with a source and a date for each value.
+- `pipeline/build.py` joins the two, checks them against the rules in `pipeline/schema.py`, and writes `data/processed/models.parquet`.
 
 ### Choices
-- Parquet: typed columns, small, easy to read with pandas for Parts 2–3
-- Validation fails → nothing is written
+- Parquet stores typed columns in small files, and pandas reads it directly in Parts 2 and 3.
+- If validation fails, nothing is written.
 
-Scenarios: [docs/part1-notes.md](docs/part1-notes.md)
+The scenario choices are in [docs/part1-notes.md](docs/part1-notes.md).
 
 ## Part 2: RAG over model docs
 
@@ -27,20 +30,20 @@ Scenarios: [docs/part1-notes.md](docs/part1-notes.md)
     ./run_rag.sh                    # collect + table_doc + index + eval, in one command
     uvicorn rag.api:app --reload    # API -> http://127.0.0.1:8000/docs, POST /ask
 
-Needs `ANTHROPIC_API_KEY` in `.env` for the API (the evaluation needs no key).
+The API needs `ANTHROPIC_API_KEY` in `.env`. The evaluation runs without a key.
 
 ### How it works
-1. `rag/sources.csv`: 25 sources (provider docs, pricing pages, Hugging Face model cards, Part 1 table)
-2. `rag/collect.py` extracts the text of each page with trafilatura → `data/docs/*.txt`
-3. `rag/table_doc.py` turns the Part 1 table into a document (`model-table.txt`)
-4. `rag/index.py` cuts each document into 800-character chunks (150 overlap) and embeds them → 573 chunks
-5. `rag/retrieve.py` finds the best chunks with 3 methods:
+- `rag/sources.csv` lists 25 sources: provider docs, pricing pages, Hugging Face model cards and the Part 1 table.
+- `rag/collect.py` extracts the text of each page with trafilatura and saves it to `data/docs/*.txt`.
+- `rag/table_doc.py` turns the Part 1 table into a document (`model-table.txt`).
+- `rag/index.py` splits each document into 800-character chunks with a 150-character overlap and embeds them, giving 573 chunks.
+- `rag/retrieve.py` finds the best chunks with three methods:
    - **dense**: cosine similarity between embeddings
    - **bm25**: keyword search
-   - **hybrid** (default): both lists merged with Reciprocal Rank Fusion
-6. `rag/api.py`: `POST /ask` gives the 5 best chunks to Claude Haiku 5.5, which answers using only them and cites [1], [2]…
-7. `rag/llm.py` logs every call (model, tokens, cost, latency) to `logs/llm_calls.jsonl`
-8. `rag/eval.py`: hit@3 on 20 questions (`rag/eval_questions.csv`) → `docs/part2-retrieval.md`
+   - **hybrid** (default): both result lists merged with Reciprocal Rank Fusion
+- `rag/api.py` (`POST /ask`) passes the 5 best chunks to Claude Haiku 5.5, which answers from those chunks only and cites them as [1], [2] and so on.
+- `rag/llm.py` logs every call (model, tokens, cost, latency) to `logs/llm_calls.jsonl`.
+- `rag/eval.py` measures hit@3 on 20 questions (`rag/eval_questions.csv`) and writes the results to `docs/part2-retrieval.md`.
 
 ### Results (hit@3, 20 questions)
 | method | hit@3 |
@@ -50,46 +53,46 @@ Needs `ANTHROPIC_API_KEY` in `.env` for the API (the evaluation needs no key).
 | hybrid | 70% |
 
 ### Choices
-- Embeddings with `model2vec` (`minishlab/potion-base-8M`) and a numpy matrix instead of
-  sentence-transformers + chromadb: PyTorch and onnxruntime have no build for an Intel Mac
-  with Python 3.14. Same idea (vectors + cosine similarity), runs locally, free.
-- Claude Haiku 5.5 for the answers: cheapest in the Part 1 table, enough to write from given passages.
-- `data/index/` and `logs/` are not committed: the index is rebuilt with `python -m rag.index`.
+- Embeddings use `model2vec` (`minishlab/potion-base-8M`) and a numpy matrix instead of
+  sentence-transformers and chromadb, because PyTorch and onnxruntime have no build for an Intel Mac
+  with Python 3.14. The idea is the same (vectors and cosine similarity), and it runs locally for free.
+- Claude Haiku 5.5 writes the answers. It's the cheapest model in the Part 1 table, and writing from passages it's given doesn't need more.
+- `data/index/` and `logs/` aren't committed. Rebuild the index with `python -m rag.index`.
 
 Notes: [docs/part2-notes.md](docs/part2-notes.md) · Evaluation: [docs/part2-retrieval.md](docs/part2-retrieval.md)
 
 ## Part 3: MCP server
 
-Read-only MCP server over the Part 1 table (`mcp_server/server.py`), stdio transport.
+A read-only MCP server over the Part 1 table (`mcp_server/server.py`), using the stdio transport.
 
 | tool | what it does |
 |---|---|
-| list_models | list and filter models |
-| compare_models | 2–5 models side by side, best on each criterion |
-| recommend_model | use case + constraints → ranked models with reasons |
+| list_models | lists models, with filters |
+| compare_models | puts 2–5 models side by side and shows the best on each criterion |
+| recommend_model | takes a use case and constraints, and returns ranked models with reasons |
 
 ### Use it in Claude Code
-The server is declared in `.mcp.json`, so it is available when you run `claude` in this folder.
-Check with `claude mcp list`. Test it alone with `mcp dev mcp_server/server.py`.
+The server is declared in `.mcp.json`, so it's available whenever you run `claude` in this folder.
+Check it with `claude mcp list`, or test it on its own with `mcp dev mcp_server/server.py`.
 
-Tests: `python -m pytest tests -q` (on a small fake table).
+Run the tests (on a small fake table) with `python -m pytest tests -q`.
 
 Notes:
-- Written for `mcp` 2.x, where `FastMCP` is called `MCPServer`.
-- Install with `pip install --only-binary=cryptography "mcp[cli]"` on an Intel Mac with Python 3.14
-  (the newest `cryptography` has no prebuilt version there).
+- The server targets `mcp` 2.x, where `FastMCP` is called `MCPServer`.
+- On an Intel Mac with Python 3.14, install it with `pip install --only-binary=cryptography "mcp[cli]"`,
+  because the newest `cryptography` has no prebuilt version there.
 - Every tool is marked read-only (`read_only_hint`).
 
-Notes: [docs/part3-notes.md](docs/part3-notes.md)
+More notes: [docs/part3-notes.md](docs/part3-notes.md)
 
 ## Part 4: Claude Code skills
 
-Skills live in `.claude/skills/` and load automatically when you run `claude` in this folder.
+The skills live in `.claude/skills/` and load automatically when you run `claude` in this folder.
 
-- `model-advisor` (mine): guides Claude through choosing a model, using the Part 3 MCP tools.
-- `mcp-builder`: from https://github.com/anthropics/skills/tree/main/skills/mcp-builder, checked before install (see docs).
+- `model-advisor` (my own) guides Claude through choosing a model with the Part 3 MCP tools.
+- `mcp-builder` comes from https://github.com/anthropics/skills/tree/main/skills/mcp-builder. I checked it before installing it (see the docs).
 
-Trigger tests, safety check and my checklist: [docs/part4-skills.md](docs/part4-skills.md)
+The trigger tests, the safety check and my checklist are in [docs/part4-skills.md](docs/part4-skills.md).
 
 ## Part 5: n8n workflows
 
@@ -108,7 +111,7 @@ docker compose up
 | RAG API + `/pipeline/run` | http://localhost:8000/docs | `http://api:8000` |
 | MCP server | http://localhost:8001/mcp | `http://mcp:8001/mcp` |
 
-Without Docker, open 3 terminals instead:
+Without Docker, open three terminals instead:
 
 ```bash
 n8n start                                                   # n8n on http://localhost:5678 (Node 22)
@@ -116,35 +119,35 @@ python -m mcp_server.server --http                          # MCP server over HT
 uvicorn rag.api:app --port 8000                             # RAG API + /pipeline/run on :8000
 ```
 
-The MCP server is the same as in Part 3, with two transports: stdio for Claude Code, Streamable HTTP for n8n. Without Docker, use `127.0.0.1` instead of `localhost` in n8n (Node resolves `localhost` to IPv6, where the servers don't listen).
+This is the same MCP server as in Part 3, with two transports: stdio for Claude Code and Streamable HTTP for n8n. Without Docker, use `127.0.0.1` instead of `localhost` in n8n, because Node resolves `localhost` to IPv6 and the servers don't listen there.
 
-**n8n settings:**
-- The weekly report's HTTP Request node must send the header `X-Token` with the `PIPELINE_TOKEN` from `.env`, or `/pipeline/run` answers 401.
-- So that n8n's Claude calls are logged like ours, set the Anthropic credential's base URL to the RAG API (`http://api:8000` with Docker, `http://127.0.0.1:8000` without). The API relays each call to Anthropic and writes its model, tokens, cost and latency to `logs/llm_calls.jsonl`, with `"source": "n8n"`.
+### n8n settings
+- In the weekly report, the HTTP Request node must send the `X-Token` header with the `PIPELINE_TOKEN` from `.env`. Otherwise `/pipeline/run` returns 401.
+- To log n8n's Claude calls the same way as ours, set the Anthropic credential's base URL to the RAG API (`http://api:8000` with Docker, `http://127.0.0.1:8000` without). The API forwards each call to Anthropic and writes its model, tokens, cost and latency to `logs/llm_calls.jsonl`, with `"source": "n8n"`.
 
-### What does every node do
+### What each node does
 
-**1. Workflow 1: Chat agent**
+#### Workflow 1: chat agent
 
-- **When chat message received** is the trigger: it starts the workflow each time a message is sent in the chat.
-- **AI Agent** reads the question, chooses which tools to call, and writes the answer.
+- **When chat message received** is the trigger. It starts the workflow every time a message is sent in the chat.
+- **AI Agent** reads the question, decides which tools to call and writes the answer.
 - **Anthropic Chat Model** is the LLM behind the agent (claude-haiku-5-5).
-- **Simple Memory** keeps the last 10 messages, so the agent understands follow-up questions.
-- **Model-scout** is the MCP client: it connects to the Part 3 MCP server over HTTP to get prices, scores and recommendations.
-- **search_model_docs** is an HTTP tool: it calls the Part 2 RAG API to answer documentation questions, with sources.
+- **Simple Memory** keeps the last 10 messages, so the agent can handle follow-up questions.
+- **Model-scout** is the MCP client. It connects to the Part 3 MCP server over HTTP to get prices, scores and recommendations.
+- **search_model_docs** is an HTTP tool that calls the Part 2 RAG API to answer documentation questions, with sources.
 
 ![Chat agent workflow](docs/images/n8n-chat-workflow.png)
 
-**2. Workflow 2: Weekly report**
+#### Workflow 2: weekly report
 
 - **Schedule Trigger** starts the workflow every Monday at 9am.
-- **HTTP Request** calls the API to re-run the Part 1 pipeline and get the list of changes.
-- **Code in JavaScript** turns that list into an email subject and text.
+- **HTTP Request** calls the API to re-run the Part 1 pipeline and gets the list of changes.
+- **Code in JavaScript** turns that list into an email subject and body.
 - **Send email** sends the report to my Gmail inbox over SMTP.
 
 ![Weekly report workflow](docs/images/n8n-weekly-workflow.png)
 
-Test conversations and the email: [docs/part5-notes.md](docs/part5-notes.md)
+The test conversations and the email are in [docs/part5-notes.md](docs/part5-notes.md).
 
 ## What I learned
 
@@ -170,7 +173,7 @@ J'ai appris comment tester un serveur MCP. Ici, j'ai implémenté `test_mcp_tool
 
 ### Part 4
 
-Dans cette partie, j'ai pratiqué l'importation des skills, j ai importé un mcp-builder depuis la librairie des skills de claude afin d'ameliorer ce que j ai realise dans la partie 3 (C'est un guide pour construire de bons serveurs MCP, en Python ou en TypeScript. Quand tu demandes à Claude Code de créer ou d'améliorer un serveur MCP, il charge ce skill). j ai su que la source est sur car il s'agit d un librairie officielle d'anthropic
+Dans cette partie, j'ai pratiqué l'importation des skills, j ai importé un mcp-builder depuis la librairie des skills de claude afin d'ameliorer ce que j ai realise dans la partie 3 (C'est un guide pour construire de bons serveurs MCP, en Python ou en TypeScript. Quand tu demandes à Claude Code de créer ou d'améliorer un serveur MCP, il charge ce skill).
 Ensuite j'ai cree le skill Model-advisor qui utilise notre serveur MCP afin de guider le choix du model.
 Voici 2 prompts qui l'ont declenché: Les questions des scenarios A et B qu'on traité dans la partie 1
 Voici 1prompt ou ca a n a pas declenche le skill: Combien de tokens représente à peu près une page de texte en anglais ?
