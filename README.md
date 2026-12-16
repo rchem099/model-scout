@@ -157,39 +157,40 @@ In this part, I had the opportunity to study AI models I had never used, and to 
 
 ### Part 2
 
-Dans cette partie, j'ai eu ma première expérience de construction d'un RAG. J'ai commencé par choisir les sources et je les ai mises dans le fichier `sources.csv`, ainsi que le tableau qu'on a fait dans la partie 1. `collect.py` collecte les informations avec trafilatura, puis j'ai implémenté `index.py` et `retrieve.py` (l'hybride est le choix par défaut). Pour la réponse, `api.py` et `llm.py` donnent les 5 meilleurs chunks à Haiku avec la consigne « réponds uniquement à partir de ces passages ».
+In this part, I built a RAG for the first time. I started by choosing the sources and listing them in `sources.csv`, along with the table from Part 1. `collect.py` collects the content with trafilatura, then I implemented `index.py` and `retrieve.py` (hybrid search is the default). For the answer, `api.py` and `llm.py` pass the 5 best chunks to Haiku with the instruction "answer only from these passages".
 
-En faisant `eval.py`, j'ai abordé une nouvelle notion, le hit@3 : c'est le pourcentage de questions pour lesquelles la bonne source se trouve parmi les 3 premiers résultats.
+While writing `eval.py`, I learned a new metric, hit@3: the percentage of questions for which the right source is among the top 3 results.
 
-J'ai aussi appris différents types de recherche, testés sur 20 questions. L'hybride trouve la bonne source dans 70 % des cas, contre 55 % pour le dense seul, donc c'est celle qu'on utilise par défaut.
+I also learned different search methods and tested them on 20 questions. Hybrid search finds the right source 70% of the time, compared with 55% for dense search alone, so it's the default.
 
 ### Part 3
 
-En faisant la partie 3, j'ai appris à intégrer et configurer un serveur MCP. Ici, j'ai donné à Claude 3 outils : un qui liste les modèles et les filtre, un qui les compare et dit lequel gagne sur chaque critère, et un autre qui recommande des modèles en fonction du besoin.
+In Part 3, I learned how to integrate and configure an MCP server. I gave Claude 3 tools: one that lists and filters models, one that compares them and shows which wins on each criterion, and one that recommends models based on the need.
 
-J ai utilise la methode stdio car il n y a pas d authentification a gerer et les donnees restent sur mon mac + je suis le seul utilisateur, pour passer l'utilisation à d'autres personnes je pourrais configurer le switch vers Streamable http
+I used the stdio transport because there's no authentication to manage, the data stays on my Mac, and I'm the only user. To open it to other people, I could switch to Streamable HTTP.
 
-J'ai appris comment tester un serveur MCP. Ici, j'ai implémenté `test_mcp_tools.py` pour 5 tests automatiques. J'ai aussi testé en faisant une conversation directement dans Claude Code, en posant la question « Compare les deux modèles Anthropic du tableau. »
+I learned how to test an MCP server. I wrote `test_mcp_tools.py` with 5 automated tests. I also tested it in a conversation directly in Claude Code, with the prompt "Compare les deux modèles Anthropic du tableau." ("Compare the two Anthropic models in the table.").
 
 ### Part 4
 
-Dans cette partie, j'ai pratiqué l'importation des skills, j ai importé un mcp-builder depuis la librairie des skills de claude afin d'ameliorer ce que j ai realise dans la partie 3 (C'est un guide pour construire de bons serveurs MCP, en Python ou en TypeScript. Quand tu demandes à Claude Code de créer ou d'améliorer un serveur MCP, il charge ce skill).
-Ensuite j'ai cree le skill Model-advisor qui utilise notre serveur MCP afin de guider le choix du model.
-Voici 2 prompts qui l'ont declenché: Les questions des scenarios A et B qu'on traité dans la partie 1
-Voici 1prompt ou ca a n a pas declenche le skill: Combien de tokens représente à peu près une page de texte en anglais ?
+In this part, I practiced importing skills. I imported `mcp-builder` from Anthropic's skills library to improve what I built in Part 3. It's a guide for building good MCP servers in Python or TypeScript, and Claude Code loads it when you ask it to create or improve an MCP server.
 
-10 points que je trouve important en creeant un skill:
+Then I created the `model-advisor` skill, which uses our MCP server to guide the choice of a model.
+Two prompts that triggered it: the questions from scenarios A and B covered in Part 1.
+One prompt that did not trigger it: "Combien de tokens représente à peu près une page de texte en anglais ?" ("Roughly how many tokens is one page of English text?").
 
-1. Une description précise. CElle doit dire quand l'utiliser, avec les mots que l'utilisateur emploierait .
-2. Dire aussi quand NE PAS l'utiliser. 
-3. Un seul objectif par skill. 
-4. Des étapes claires et ordonnées. Par exemple dans le cas de notre projet appeler `recommend_model`, comparer avec `compare_models`, puis justifier le choix. 
-5. Nommer exactement les outils à appeler. 
-6. Un SKILL.md court. 
-7. Ne pas inventer de données. Le skill doit dire à Claude de s'appuyer sur les chiffres du serveur MCP et de citer la source, pas sur sa mémoire.
-8. Tester le déclenchement. Il faut des prompts qui doivent le déclencher, et au moins un qui ne doit pas comme le test qu'on a fait precedemment. Si le résultat est faux, on corrige la description.
-9. Donner un exemple de résultat attendu. Il faut montrer dans le skill à quoi doit ressembler la réponse finale, par exemple un petit tableau avec 2 ou 3 modèles, le coût estimé et une phrase de justification.
-10. Prévoir les cas où il manque des informations. Si l'utilisateur ne donne ni budget ni volume, le skill doit dire à Claude de poser la question
+10 points I find important when creating a skill:
+
+1. A precise description. It should say when to use the skill, in the words a user would actually use.
+2. Also say when NOT to use it.
+3. One goal per skill.
+4. Clear, ordered steps. For example, in this project: call `recommend_model`, compare with `compare_models`, then justify the choice.
+5. Name the exact tools to call.
+6. A short SKILL.md.
+7. Don't make up data. The skill should tell Claude to rely on the MCP server's numbers and cite the source, not its memory.
+8. Test the triggering. You need prompts that should trigger it and at least one that shouldn't, like the test above. If the result is wrong, fix the description.
+9. Give an example of the expected output. Show in the skill what the final answer should look like, for example a small table with 2 or 3 models, the estimated cost and one sentence of justification.
+10. Plan for missing information. If the user gives no budget or volume, the skill should tell Claude to ask.
 
 ### Part 5
 
@@ -197,9 +198,9 @@ In this part I implemented 2 n8n workflows. The first one is an AI agent trigger
 
 I tested the first workflow with three questions:
 
-* « Quels modèles acceptent les PDF ? »
-* « Compare les deux moins chers. »
-* « Selon la documentation, comment Claude gère-t-il les images ? »
+* "Quels modèles acceptent les PDF ?" ("Which models accept PDFs?")
+* "Compare les deux moins chers." ("Compare the two cheapest.")
+* "Selon la documentation, comment Claude gère-t-il les images ?" ("According to the documentation, how does Claude handle images?")
 
 The first one called the MCP, the second one called the memory and the MCP, and the third one called the RAG, so the test was successful.
 
